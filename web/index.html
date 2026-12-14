@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunrise Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="topbar-brand">
+        <div class="orb orb-sm" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">Sunrise Assistant</div>
+          <div class="brand-sub"><span class="dot"></span> Online · answers only from the dataset</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="clearBtn" type="button" title="Clear chat">
+          Clear chat
+        </button>
+        <div class="settings-wrap">
+          <button class="icon-btn gear-btn" id="gearBtn" type="button" aria-label="Settings" aria-expanded="false">
+            ⚙
+          </button>
+          <div class="settings-panel hidden" id="settingsPanel" role="dialog" aria-label="Retrieval settings">
+            <div class="settings-title">Retrieval Settings</div>
+            <label class="setting-row">
+              <span>Top-k records: <strong id="topKVal">3</strong></span>
+              <input type="range" id="topKRange" min="1" max="8" step="1" value="3" />
+            </label>
+            <label class="setting-row">
+              <span>Similarity threshold: <strong id="thresholdVal">0.35</strong></span>
+              <input type="range" id="thresholdRange" min="0.00" max="0.90" step="0.01" value="0.35" />
+            </label>
+            <div class="settings-meta" id="healthMeta">Loading model info…</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="chat-area" id="chatArea">
+      <section class="welcome" id="welcomeState">
+        <div class="orb orb-lg" aria-hidden="true"></div>
+        <h1>Welcome to Sunrise Assistant</h1>
+        <p>
+          Ask anything about courses, admissions, hostel and placements.<br />
+          Answers come only from the official college FAQ dataset.
+        </p>
+
+        <div class="suggestions" id="suggestions">
+          <button class="suggestion-card" type="button" data-question="What courses are available?">
+            <span class="sug-icon">📚</span>
+            <span class="sug-text">Courses offered</span>
+          </button>
+          <button class="suggestion-card" type="button" data-question="What is the admission process?">
+            <span class="sug-icon">📝</span>
+            <span class="sug-text">Admission process</span>
+          </button>
+          <button class="suggestion-card" type="button" data-question="Does the college provide hostel facilities?">
+            <span class="sug-icon">🏠</span>
+            <span class="sug-text">Hostel facilities</span>
+          </button>
+          <button class="suggestion-card" type="button" data-question="What is the placement support?">
+            <span class="sug-icon">💼</span>
+            <span class="sug-text">Placement support</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+    </main>
+
+    <footer class="composer-wrap">
+      <form class="composer" id="chatForm">
+        <textarea
+          id="questionInput"
+          rows="1"
+          maxlength="500"
+          placeholder="Send a message..."
+          aria-label="Ask a question"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
